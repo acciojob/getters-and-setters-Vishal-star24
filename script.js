@@ -1,9 +1,52 @@
 //complete this code
-class Person {}
+class Person {
+	constructor (name, age){
+		this._name = name;
+		this._age = age;
+	}
+	get name(){
+		return this._name;
+	}
 
-class Student extends Person {}
+	get age() {
+        return this._age;
+    }
+	
+	set age(newAge){
+		this._age = newAge;
+	}
+}
 
-class Teacher extends Person {}
+class Student extends Person {
+	constructor(name,age){
+		super(name,age);
+	}
+	study(){
+		return `${this.name} is studying`;
+	}
+}
+
+class Teacher extends Person {
+	constructor(name,age){
+		super(name,age);
+	}
+	teach(){
+		return `${this.name} is teaching`;
+	}
+}
+
+const person = new Person("Vishal", 22);
+console.log(person.name);
+
+person.age = 23;
+console.log(person.age);
+
+const student = new Student("Alice", 25);
+console.log(student.study());
+
+const teacher = new Teacher("Bob", 32);
+console.log(teacher.teach());
+
 
 // Do not change the code below this line
 window.Person = Person;
